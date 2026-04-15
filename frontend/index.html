@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiveKit Video Call</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Join Room Section -->
+        <div id="joinSection" class="section">
+            <div class="card">
+                <h1>Video Call</h1>
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="nameInput" placeholder="Enter your name" />
+                </div>
+                <div class="form-group">
+                    <label>Room Name</label>
+                    <input type="text" id="roomInput" placeholder="Enter room name" value="test-room" />
+                </div>
+                <div class="form-group">
+                    <label>Room Password</label>
+                    <input type="password" id="passwordInput" placeholder="Enter room password" />
+                </div>
+                <button id="joinBtn" class="btn btn-primary">Join Room</button>
+                <p class="info-text">Enter the room password to join</p>
+            </div>
+        </div>
+
+        <!-- Call Section -->
+        <div id="callSection" class="section hidden">
+            <div class="call-container">
+                <div class="main-content">
+                    <div class="videos-grid">
+                        <div id="localParticipant" class="participant-card">
+                            <video id="localVideo" autoplay muted playsinline></video>
+                            <div class="participant-label">You</div>
+                        </div>
+                        <div id="remoteParticipants" class="participants-grid"></div>
+                    </div>
+
+                    <div class="controls">
+                        <button id="cameraBtn" class="control-btn camera-on" title="Toggle camera">
+                            <span class="icon">📷</span>
+                        </button>
+                        <button id="micBtn" class="control-btn mic-on" title="Toggle microphone">
+                            <span class="icon">🎤</span>
+                        </button>
+                        <button id="hangupBtn" class="control-btn hangup" title="Leave call">
+                            <span class="icon">📞</span>
+                        </button>
+                    </div>
+
+                    <div class="info-panel">
+                        <p id="roomInfo"></p>
+                        <p id="participantCount"></p>
+                    </div>
+                </div>
+
+                <!-- Chat Panel -->
+                <div class="chat-panel">
+                    <div class="chat-header">
+                        <h3>Chat</h3>
+                        <button id="toggleChatBtn" class="toggle-btn" title="Toggle chat">✕</button>
+                    </div>
+                    <div id="messagesContainer" class="messages-container"></div>
+                    <div class="chat-input-area">
+                        <div class="image-preview-container" id="imagePreviewContainer"></div>
+                        <div class="input-group">
+                            <textarea id="messageInput" placeholder="Type a message..." rows="2"></textarea>
+                            <input type="file" id="imageInput" accept="image/*" style="display: none;" />
+                            <button id="uploadImageBtn" class="icon-btn" title="Upload image">
+                                <span class="icon">📸</span>
+                            </button>
+                            <button id="sendBtn" class="icon-btn send" title="Send message">
+                                <span class="icon">➤</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Section -->
+        <div id="errorSection" class="section hidden">
+            <div class="card error-card">
+                <h2>Connection Error</h2>
+                <p id="errorMessage"></p>
+                <button id="retryBtn" class="btn btn-primary">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/livekit-client@latest/dist/livekit-client.umd.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "livekit-video-chat",
+  "version": "1.0.0",
+  "description": "Video call app with LiveKit, chat and image sharing",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "livekit",
+    "video",
+    "chat",
+    "webrtc"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^4.18.2",
+    "livekit-server-sdk": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
